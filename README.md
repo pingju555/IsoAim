@@ -52,7 +52,7 @@ Minecraft 1.21.1 / NeoForge 的**等距正交视角（isometric / orthographic v
 3. 启动游戏，在「选项 → 控制 → BetterMap View / BetterMap 视角」查看 / 改绑键位
    （键位分类沿用历史标识，未随项目更名改动）。
 
-**只需这一个 jar**：API 契约类已编译进 view jar，不再单独发布 `bettermap-api`。
+**只需这一个 jar**：API 契约类已编译进 view jar（源码级并入，非嵌套 jar），不再单独发布 `bettermap-api`。
 
 ### 已验证兼容的 mod
 
@@ -70,7 +70,7 @@ IsoAim/
 │   └── libs/
 ├── docs/                     兼容清单、测试项、接口契约
 └── src/                      源码与 Gradle 构建脚本
-    ├── api-src/              API 契约（已编译进 view，保留供参考）
+    ├── api-src/              API 契约源码（已编进 view jar，独立保留便于维护）
     ├── view-src/             实际发布模块
     ├── map-src/              已停用的地图模块（保留存档，不参与构建产物）
     ├── settings.gradle       Gradle 工程定义
@@ -79,13 +79,26 @@ IsoAim/
     └── mirror-init.gradle    国内镜像重写 init 脚本（见下）
 ```
 
-### 三模块现状
+### 架构沿革
+
+| 阶段 | 设计 | 结果 |
+|---|---|---|
+| 最初 | `api` 作为前置库，`view` 与 `map` 各自依赖它 → 计划产出 **3 个 jar** | 设计留在 `docs/IsoAim-接口契约草案.md` |
+| 开发中 | `map`（世界扫描 / 小地图 / LOD）实现难度过大，停止开发；地图职责交给 Diorama | 只剩 `view` + `api` |
+| 最终 | 把 `api` 并入 `view`，**只产出 1 个 jar**，便于后续开发与维护 | 即当前发布形态 |
+
+**并入方式（技术细节）**：`view/build.gradle` 用
+`sourceSets.main.java.srcDir file('../api/src/main/java')` 把 api 源码直接编进 view。
+产物里 `com/bettermap/api/**.class` 平铺在 jar 根目录，**不是 jar-in-jar**——
+jar 内没有 `META-INF/jars/*.jar` 之类的嵌套包。这样全球只有一个 jar 导出
+`com.bettermap.api.*`，避免 JPMS 重复包冲突；同时 api 源码仍独立保存在 `src/api-src/`，
+后续维护继续按模块组织。
 
 | 模块 | 状态 | 说明 |
 |---|---|---|
 | `view` | **唯一发布产物** | 正交相机、输入、准星、弹道、渲染兼容 |
-| `api` | 并入 view | `view/build.gradle` 用 `sourceSets.main.java.srcDir file('../api/src/main/java')` 直接编译，避免 JPMS 重复包 |
-| `map` | **停用** | 世界扫描 / 小地图 / LOD 已由 Diorama 承担；源码保留但不再产出 jar |
+| `api` | 源码级并入 view | 契约类已编进 view jar；源码独立保留，不再单独产出 jar |
+| `map` | **停用** | 实现难度过大而未继续；世界地图 / LOD 由 Diorama 承担，源码仅作存档 |
 
 ---
 
