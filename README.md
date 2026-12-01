@@ -4,10 +4,9 @@ Minecraft 1.21.1 / NeoForge 的**等距正交视角（isometric / orthographic v
 把第一人称透视相机切换为正交投影，并用自由光标完成拾取、交互转向、准星绘制与弹道预瞄
 （原版箭 / 弩箭、TACZ 枪械）。
 
-> **命名说明**：项目早期叫 BetterMap，后来地图模块停用（世界地图 / LOD 交给 Diorama），
-> 功能重心变成「等距视角 + 瞄准」，因此更名为 **IsoAim**。内部 Mod ID、配置目录、
-> jar 文件名仍沿用 `bettermap_view` / `bettermap-view`，这是为了让已验证产物和玩家现有配置
-> 继续可用；它们是历史遗留标识，不表示本项目还提供地图功能。
+> **命名说明**：项目早期叫 BetterMap，功能重心是「等距视角 + 瞄准」，因此更名为 **IsoAim**。
+> 内部 Mod ID、配置目录、jar 文件名仍沿用 `bettermap_view` / `bettermap-view`，
+> 这是为了让已验证产物和玩家现有配置继续可用；它们只是历史遗留标识。
 
 - Mod ID：`bettermap_view`（历史标识）
 - 版本：`0.1.0`
@@ -15,7 +14,7 @@ Minecraft 1.21.1 / NeoForge 的**等距正交视角（isometric / orthographic v
 - 侧别：CLIENT
 - 许可：[GPL-3.0-only](LICENSE)；借鉴来源见 [NOTICE.md](NOTICE.md)
 
-> 本项目是独立实现，不是 IsometricProjection / diorama / voxy-map 的分支。
+> 本项目是独立实现，不是 IsometricProjection / voxy-map 的分支。
 
 ---
 
@@ -31,7 +30,6 @@ Sodium / Flywheel / Iris 这些渲染优化，投影路径一改就到处打架�
 和渲染优化 mod 的兼容。后来发现光影包在正交相机下深度、雾、AO 全乱，顺手把 Photon 的
 正交适配也做了，放在配套仓库 [IsoAim-PhotonOrtho](shaderpack-photon-ortho/README.md)。
 
-一开始还想过顺手做地图模块，写着写着发现工作量太大就停下了，地图交给 Diorama 去做。
 名字也从 BetterMap 改成 IsoAim：做到最后，真正留下的核心就只有「等距视角 + 瞄准」。
 
 ---
@@ -73,7 +71,7 @@ Sodium / Flywheel / Iris 这些渲染优化，投影路径一改就到处打架�
 
 ### 已验证兼容的 mod
 
-见 [docs/兼容Mod列表.md](docs/兼容Mod列表.md)。含 Sodium / Iris / Flywheel / Voxy / TACZ / Dynamic Crosshair / Diorama 等，以及版本冲突与规避项。光影包使用者另看配套仓库 [IsoAim-PhotonOrtho](shaderpack-photon-ortho/README.md) 的 README。
+见 [docs/兼容Mod列表.md](docs/兼容Mod列表.md)。含 Sodium / Iris / Flywheel / Voxy / TACZ / Dynamic Crosshair 等，以及版本冲突与规避项。光影包使用者另看 [IsoAim-PhotonOrtho](shaderpack-photon-ortho/README.md) 的 README。
 
 ---
 
@@ -90,7 +88,7 @@ IsoAim/
 └── src/                      源码与 Gradle 构建脚本
     ├── api-src/              API 契约源码（已编进 view jar，独立保留便于维护）
     ├── view-src/             实际发布模块
-    ├── map-src/              已停用的地图模块（保留存档，不参与构建产物）
+    ├── map-src/              早期地图模块源码（不参与构建产物）
     ├── settings.gradle       Gradle 工程定义
     ├── build.gradle          根构建脚本
     ├── gradle.properties     版本 / 依赖坐标
@@ -103,7 +101,7 @@ IsoAim/
 |---|---|---|
 | `view` | **唯一发布产物** | 正交相机、输入、准星、弹道、渲染兼容 |
 | `api` | 源码已编进 view | 契约类在 view jar 内；源码独立保留在 `src/api-src/` 便于维护 |
-| `map` | 未继续 | 源码仅作存档，不产出 jar；地图由 Diorama 承担 |
+| `map` | 未参与构建 | 源码仅作存档，不产出 jar |
 
 ---
 
@@ -141,5 +139,5 @@ gradlew.bat :view:build --offline
 
 - `docs/兼容Mod列表.md` — 实测兼容 / 冲突 / 版本约束
 - `docs/IsoAim-测试项.md` — 里程碑实机测试清单（开发期文档，保留当时的构建路径与哈希）
-- `docs/IsoAim-接口契约草案.md` — api / view / map 契约草案（含已停用模块，仅供理解历史设计）
+- `docs/IsoAim-接口契约草案.md` — 早期 api / view / map 契约草案（仅供理解历史设计）
 - 配套仓库 [IsoAim-PhotonOrtho](shaderpack-photon-ortho/README.md) — Photon 光影包正交兼容的修改与版本迭代（v1→v6）
