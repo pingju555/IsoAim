@@ -4,11 +4,7 @@ Minecraft 1.21.1 / NeoForge 的**等距正交视角（isometric / orthographic v
 把第一人称透视相机切换为正交投影，并用自由光标完成拾取、交互转向、准星绘制与弹道预瞄
 （原版箭 / 弩箭、TACZ 枪械）。
 
-> **命名说明**：项目早期叫 BetterMap，功能重心是「等距视角 + 瞄准」，因此更名为 **IsoAim**。
-> 内部 Mod ID、配置目录、jar 文件名仍沿用 `bettermap_view` / `bettermap-view`，
-> 这是为了让已验证产物和玩家现有配置继续可用；它们只是历史遗留标识。
-
-- Mod ID：`bettermap_view`（历史标识）
+- Mod ID：`bettermap_view`
 - 版本：`0.1.0`
 - 目标：Minecraft **1.21.1**、NeoForge **`[21.1.265, 21.2)`**、Java **21**
 - 侧别：CLIENT
@@ -28,9 +24,8 @@ Sodium / Flywheel / Iris 这些渲染优化，投影路径一改就到处打架�
 于是想法从「装个现成的等距 mod 看看风景」变成「自己写一个真能拿来玩的等距视角」：
 先把自由光标拾取和交互朝向做对，再补准星与箭矢 / 弩箭、TACZ 枪械的弹道预瞄，然后逐个打通
 和渲染优化 mod 的兼容。后来发现光影包在正交相机下深度、雾、AO 全乱，顺手把 Photon 的
-正交适配也做了，放在配套仓库 [IsoAim-PhotonOrtho](shaderpack-photon-ortho/README.md)。
+正交适配也做了，放在本仓库的 `shaderpack-photon-ortho/` 目录。
 
-名字也从 BetterMap 改成 IsoAim：做到最后，真正留下的核心就只有「等距视角 + 瞄准」。
 
 ---
 
@@ -64,14 +59,13 @@ Sodium / Flywheel / Iris 这些渲染优化，投影路径一改就到处打架�
 
 1. 安装 NeoForge 21.1.265+（MC 1.21.1）。
 2. 把 `build/libs/bettermap-view-0.1.0+1.21.1-neoforge.jar` 放进 `mods/`。
-3. 启动游戏，在「选项 → 控制 → BetterMap View / BetterMap 视角」查看 / 改绑键位
-   （键位分类沿用历史标识，未随项目更名改动）。
+3. 启动游戏，在「选项 → 控制 → BetterMap View / BetterMap 视角」查看 / 改绑键位。
 
 **只需这一个 jar**：API 契约类已编译进 view jar（源码级并入，非嵌套 jar），不再单独发布 `bettermap-api`。
 
 ### 已验证兼容的 mod
 
-见 [docs/兼容Mod列表.md](docs/兼容Mod列表.md)。含 Sodium / Iris / Flywheel / Voxy / TACZ / Dynamic Crosshair 等，以及版本冲突与规避项。光影包使用者另看 [IsoAim-PhotonOrtho](shaderpack-photon-ortho/README.md) 的 README。
+见 [docs/兼容Mod列表.md](docs/兼容Mod列表.md)。含 Sodium / Iris / Flywheel / Voxy / TACZ / Dynamic Crosshair 等，以及版本冲突与规避项。光影包使用者另看 `shaderpack-photon-ortho/README.md`。
 
 ---
 
@@ -129,7 +123,7 @@ gradlew.bat :view:build --offline
 ## 已知限制
 
 - **仅客户端**：不提供服务端的地图同步或数据共享。
-- **光影包需适配**：Iris 会把正交矩阵正确送入 `gbufferProjection`，但多数光影包的深度线性化 / 雾 / AO 假设透视相机。Photon 的适配方案见配套仓库 [IsoAim-PhotonOrtho](shaderpack-photon-ortho/README.md)。
+- **光影包需适配**：Iris 会把正交矩阵正确送入 `gbufferProjection`，但多数光影包的深度线性化 / 雾 / AO 假设透视相机。Photon 的适配方案见本仓库 `shaderpack-photon-ortho/`。
 - **sodium-extra 的 `panini_projection` 不要开**：它会在 `renderLevel` AFTER 阶段改鱼眼投影，与正交矩阵冲突。
 - **不与 IsometricProjection 同装**：两者都改投影路径，会冲突。
 
@@ -140,4 +134,4 @@ gradlew.bat :view:build --offline
 - `docs/兼容Mod列表.md` — 实测兼容 / 冲突 / 版本约束
 - `docs/IsoAim-测试项.md` — 里程碑实机测试清单（开发期文档，保留当时的构建路径与哈希）
 - `docs/IsoAim-接口契约草案.md` — 早期 api / view / map 契约草案（仅供理解历史设计）
-- 配套仓库 [IsoAim-PhotonOrtho](shaderpack-photon-ortho/README.md) — Photon 光影包正交兼容的修改与版本迭代（v1→v6）
+- `shaderpack-photon-ortho/README.md` — Photon 光影包正交兼容的修改与版本迭代（v1→v6）

@@ -1,4 +1,4 @@
-# IsoAim-PhotonOrtho — Photon 光影包正交视角兼容补丁
+# Photon 光影包 — 正交视角兼容补丁
 
 给 `低配photon-voxy-support` 光影包打补丁，使其在等距正交视角（配套 mod：**[IsoAim](https://github.com/pingju555/IsoAim)**）下正常渲染。
 **不修改 IsoAim、Iris 或原光影包**，只在 GLSL 层识别并分支处理正交投影。

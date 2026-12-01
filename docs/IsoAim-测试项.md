@@ -1,6 +1,5 @@
 # IsoAim 里程碑 1 — 实机测试项（原 BetterMap View）
 
-> 命名说明：本文为开发期历史文档，文中「BetterMap」均指现 **IsoAim**；其中的构建路径与 SHA1 是当时版本，不代表附带产物。
 
 > 测试实例：`1.21.1-Slate`（NeoForge 21.1.267 / MC 1.21.1，满足 mods.toml 的 `[21.1.265,21.2)`）
 > 已部署：`mods/bettermap-view-0.1.0+1.21.1-neoforge.jar`，SHA1 `54c7c49b82cdc6a5dcd50801f0f46b034385cf6b`（v11：**准星等比例缩小**——正交下对 Dynamic Crosshair 的准星绘制做 0.65× 缩放（以光标为中心），样式/颜色/手持物品变化仍由 Dynamic Crosshair 提供；保留 v10 的准星继承、v8 朝向解耦与 v7 光标拾取）
