@@ -90,7 +90,7 @@ IsoAim/
 **并入方式（技术细节）**：`view/build.gradle` 用
 `sourceSets.main.java.srcDir file('../api/src/main/java')` 把 api 源码直接编进 view。
 产物里 `com/bettermap/api/**.class` 平铺在 jar 根目录，**不是 jar-in-jar**——
-jar 内没有 `META-INF/jars/*.jar` 之类的嵌套包。这样全球只有一个 jar 导出
+jar 内没有 `META-INF/jars/*.jar` 之类的嵌套包。这样全局只有一个 jar 导出
 `com.bettermap.api.*`，避免 JPMS 重复包冲突；同时 api 源码仍独立保存在 `src/api-src/`，
 后续维护继续按模块组织。
 
