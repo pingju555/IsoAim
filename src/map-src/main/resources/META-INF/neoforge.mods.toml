@@ -1,0 +1,40 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="GPL-3.0-only"
+
+[[mods]]
+modId="bettermap_map"
+version="${mod_version}"
+displayName="BetterMap Map"
+description='''
+3D map sandbox with waypoints, created by the BetterMap project.
+Works standalone (fixed isometric preset) or together with BetterMap View.
+'''
+
+[[dependencies.bettermap_map]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.265,21.2)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.bettermap_map]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.bettermap_map]]
+modId="bettermap_api"
+type="required"
+versionRange="[0.1.0,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.bettermap_map]]
+modId="bettermap_view"
+type="optional"
+versionRange="[0.1.0,)"
+ordering="AFTER"
+side="CLIENT"

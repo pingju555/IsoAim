@@ -1,0 +1,12 @@
+{
+  "key.categories.bettermap_view": "BetterMap View",
+  "key.bettermap_view.toggle": "Toggle Orthographic View",
+  "key.bettermap_view.prev": "Previous Preset",
+  "key.bettermap_view.next": "Next Preset",
+  "key.bettermap_view.rotate_view": "Hold to Rotate View (mouse)",
+  "key.bettermap_view.zoom_in": "Zoom In",
+  "key.bettermap_view.zoom_out": "Zoom Out",
+  "key.bettermap_view.flight_mode": "Switch Flight Controls (Cursor/WASD)",
+  "key.bettermap_view.cutaway_less": "Fewer Head-Cutaway Layers",
+  "key.bettermap_view.cutaway_more": "More Head-Cutaway Layers"
+}

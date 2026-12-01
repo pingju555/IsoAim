@@ -1,0 +1,12 @@
+{
+  "key.categories.bettermap_view": "BetterMap 视角",
+  "key.bettermap_view.toggle": "切换正交视角",
+  "key.bettermap_view.prev": "上一个预设",
+  "key.bettermap_view.next": "下一个预设",
+  "key.bettermap_view.rotate_view": "按住并移动鼠标旋转视角",
+  "key.bettermap_view.zoom_in": "放大",
+  "key.bettermap_view.zoom_out": "缩小",
+  "key.bettermap_view.flight_mode": "切换飞行操控（光标/WASD）",
+  "key.bettermap_view.cutaway_less": "减少头顶剔除层数",
+  "key.bettermap_view.cutaway_more": "增加头顶剔除层数"
+}

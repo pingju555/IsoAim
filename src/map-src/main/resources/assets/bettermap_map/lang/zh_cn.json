@@ -1,0 +1,10 @@
+{
+  "key.categories.bettermap_map": "BetterMap 地图",
+  "key.bettermap_map.toggle": "切换小地图（HUD）",
+  "key.bettermap_map.open_map": "打开世界地图",
+  "key.bettermap_map.add_waypoint": "在此添加路径点",
+  "key.bettermap_map.hud_yaw_left": "小地图逆时针旋转 45°",
+  "key.bettermap_map.hud_yaw_right": "小地图顺时针旋转 45°",
+  "key.bettermap_map.hud_pitch": "小地图切换俯仰角（5 档）",
+  "screen.bettermap_map.world_map": "BetterMap — 世界地图"
+}

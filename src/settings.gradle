@@ -1,0 +1,19 @@
+pluginManagement {
+    repositories {
+        // Local artifacts that are unavailable from reachable mirrors.
+        maven { name = 'LocalRepo'; url = uri(new File(settingsDir, '../local-repo')) }
+        maven { name = 'AliyunGradle'; url = 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { name = 'AliyunPublic'; url = 'https://maven.aliyun.com/repository/public' }
+        maven { name = 'Architectury'; url = 'https://maven.architectury.dev/' }
+        maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+        maven { name = 'NeoForge'; url = 'https://maven.neoforged.net/releases/' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'bettermap'
+
+include 'api'
+include 'view'
+include 'map'

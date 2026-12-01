@@ -1,0 +1,50 @@
+// Architectury Loom build for BetterMap.
+// Loom does not need MDG's neoform-runtime, which is unavailable from CN mirrors.
+plugins {
+    id 'dev.architectury.loom' version '1.13-SNAPSHOT' apply false
+}
+
+allprojects {
+    group = 'com.bettermap'
+    version = project.findProperty('mod_version') ?: '0.1.0'
+
+    repositories {
+        // Declared before Loom appends its own repos, so local artifacts win.
+        maven { name = 'LocalRepo'; url = uri(new File(rootDir, '../local-repo')) }
+        maven { name = 'BMCLAPI'; url = 'https://bmclapi2.bangbang93.com/maven/' }
+        maven { name = 'Architectury'; url = 'https://maven.architectury.dev/' }
+        maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+        // Rewritten to BMCLAPI by mirror-init.gradle; kept for metadata compatibility.
+        maven { name = 'NeoForge'; url = 'https://maven.neoforged.net/releases/' }
+    }
+}
+
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'dev.architectury.loom'
+
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(21)
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release.set(21)
+    }
+
+    dependencies {
+        minecraft "com.mojang:minecraft:${project.minecraft_version}"
+        mappings loom.officialMojangMappings()
+        neoForge "net.neoforged:neoforge:${project.neo_version}"
+    }
+
+    tasks.named('processResources', ProcessResources) {
+        inputs.property 'mod_version', project.mod_version
+        inputs.property 'loader_version_range', project.loader_version_range
+        filesMatching('META-INF/neoforge.mods.toml') {
+            expand mod_version: project.mod_version,
+                   loader_version_range: project.loader_version_range
+        }
+    }
+}

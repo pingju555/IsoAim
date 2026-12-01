@@ -1,0 +1,38 @@
+// Gradle init script: rewrite unreachable/slow official repositories to reachable CN mirrors.
+// Applied automatically by gradlew.bat (-I).
+// Loom registers some repos with exclusiveContent, so rewriting URLs (rather than adding
+// mirrors after the fact) is required for those artifacts to resolve.
+
+def rewriteRepo = { repo, resolver ->
+    if (!(repo instanceof org.gradle.api.artifacts.repositories.MavenArtifactRepository)) return
+    def original = repo.url?.toString()
+    if (original == null) return
+    def mapped = original
+    if (original.startsWith('https://maven.neoforged.net')) {
+        mapped = 'https://bmclapi2.bangbang93.com/maven' +
+                 original.substring('https://maven.neoforged.net'.length()).replaceFirst('^/releases', '')
+    } else if (original.startsWith('https://maven.minecraftforge.net')) {
+        mapped = 'https://bmclapi2.bangbang93.com/maven' +
+                 original.substring('https://maven.minecraftforge.net'.length())
+    } else if (original.startsWith('https://repo.maven.apache.org/maven2')) {
+        mapped = 'https://bmclapi2.bangbang93.com/maven' +
+                 original.substring('https://repo.maven.apache.org/maven2'.length())
+    }
+    if (mapped != original) {
+        repo.url = resolver(mapped)
+        println "[bettermap-mirror] ${repo.name}: ${original} -> ${mapped}"
+    }
+}
+
+beforeSettings { settings ->
+    settings.pluginManagement.repositories.all { repo -> rewriteRepo(repo, { s -> settings.uri(s) }) }
+    settings.pluginManagement.repositories {
+        maven { name = 'ArchitecturyInit'; url = 'https://maven.architectury.dev/' }
+        maven { name = 'AliyunGradleInit'; url = 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { name = 'AliyunPublicInit'; url = 'https://maven.aliyun.com/repository/public' }
+    }
+}
+
+allprojects {
+    repositories.whenObjectAdded { repo -> rewriteRepo(repo, { s -> uri(s) }) }
+}

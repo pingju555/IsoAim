@@ -1,0 +1,10 @@
+{
+  "key.categories.bettermap_map": "BetterMap Map",
+  "key.bettermap_map.toggle": "Toggle Minimap (HUD)",
+  "key.bettermap_map.open_map": "Open World Map",
+  "key.bettermap_map.add_waypoint": "Add Waypoint Here",
+  "key.bettermap_map.hud_yaw_left": "Rotate Minimap 45° Left",
+  "key.bettermap_map.hud_yaw_right": "Rotate Minimap 45° Right",
+  "key.bettermap_map.hud_pitch": "Cycle Minimap Pitch (5 steps)",
+  "screen.bettermap_map.world_map": "BetterMap — World Map"
+}

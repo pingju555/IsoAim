@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="GPL-3.0-only"
+
+[[mods]]
+modId="bettermap_api"
+version="${mod_version}"
+displayName="BetterMap API"
+description='''
+Shared contract classes for the BetterMap project (view + map).
+'''
+
+[[dependencies.bettermap_api]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.265,21.2)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.bettermap_api]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="CLIENT"

@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="GPL-3.0-only"
+
+[[mods]]
+modId="bettermap_view"
+version="${mod_version}"
+displayName="BetterMap View"
+description='''
+Orthographic camera with configurable presets. Part of the BetterMap project.
+'''
+
+[[dependencies.bettermap_view]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.265,21.2)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.bettermap_view]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="CLIENT"
+
+[[mixins]]
+config="bettermap_view.mixins.json"
+
+[[mixins]]
+config="bettermap_view_tacz.mixins.json"

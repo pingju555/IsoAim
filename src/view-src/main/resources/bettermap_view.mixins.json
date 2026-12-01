@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "package": "com.bettermap.view.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "AimedItemUseMixin",
+    "BlockEntityRenderDispatcherMixin",
+    "CrossbowAimMixin",
+    "CameraMixin",
+    "EntityRenderDispatcherMixin",
+    "FlywheelVisualMixin",
+    "FlywheelFrustumMixin",
+    "FrustumMixin",
+    "GameRendererMixin",
+    "GuiCrosshairMixin",
+    "LevelRendererMixin",
+    "MouseHandlerMixin",
+    "ParticleAccessorMixin",
+    "ParticleEngineMixin",
+    "RenderChunkRegionMixin",
+    "SectionCompilerMixin",
+    "SodiumLevelSliceMixin",
+    "SodiumFaceCullingMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
