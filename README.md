@@ -19,6 +19,23 @@ Minecraft 1.21.1 / NeoForge 的**等距正交视角（isometric / orthographic v
 
 ---
 
+## 开发心路历程
+
+最开始是看到 IsometricProjection 那类等距视角 mod，觉得斜着俯视看地形、规划建筑特别舒服，
+就想把它搬进自己的整合包里。真装上才发现，「看得舒服」和「玩得动」是两回事：正交视角下
+准星没了、光标拾取和点击目标对不上、人物朝向跟着相机跑、射箭和开枪全靠蒙；再叠上
+Sodium / Flywheel / Iris 这些渲染优化，投影路径一改就到处打架。
+
+于是想法从「装个现成的等距 mod 看看风景」变成「自己写一个真能拿来玩的等距视角」：
+先把自由光标拾取和交互朝向做对，再补准星与箭矢 / 弩箭、TACZ 枪械的弹道预瞄，然后逐个打通
+和渲染优化 mod 的兼容。后来发现光影包在正交相机下深度、雾、AO 全乱，顺手把 Photon 的
+正交适配也做了，放在配套仓库 `IsoAim-PhotonOrtho`。
+
+一开始还想过顺手做地图模块，写着写着发现工作量太大就停下了，地图交给 Diorama 去做。
+名字也从 BetterMap 改成 IsoAim：做到最后，真正留下的核心就只有「等距视角 + 瞄准」。
+
+---
+
 ## 功能
 
 | 类别 | 说明 |
@@ -79,26 +96,13 @@ IsoAim/
     └── mirror-init.gradle    国内镜像重写 init 脚本（见下）
 ```
 
-### 架构沿革
-
-| 阶段 | 设计 | 结果 |
-|---|---|---|
-| 最初 | `api` 作为前置库，`view` 与 `map` 各自依赖它 → 计划产出 **3 个 jar** | 设计留在 `docs/IsoAim-接口契约草案.md` |
-| 开发中 | `map`（世界扫描 / 小地图 / LOD）实现难度过大，停止开发；地图职责交给 Diorama | 只剩 `view` + `api` |
-| 最终 | 把 `api` 并入 `view`，**只产出 1 个 jar**，便于后续开发与维护 | 即当前发布形态 |
-
-**并入方式（技术细节）**：`view/build.gradle` 用
-`sourceSets.main.java.srcDir file('../api/src/main/java')` 把 api 源码直接编进 view。
-产物里 `com/bettermap/api/**.class` 平铺在 jar 根目录，**不是 jar-in-jar**——
-jar 内没有 `META-INF/jars/*.jar` 之类的嵌套包。这样全局只有一个 jar 导出
-`com.bettermap.api.*`，避免 JPMS 重复包冲突；同时 api 源码仍独立保存在 `src/api-src/`，
-后续维护继续按模块组织。
+### 模块现状
 
 | 模块 | 状态 | 说明 |
 |---|---|---|
 | `view` | **唯一发布产物** | 正交相机、输入、准星、弹道、渲染兼容 |
-| `api` | 源码级并入 view | 契约类已编进 view jar；源码独立保留，不再单独产出 jar |
-| `map` | **停用** | 实现难度过大而未继续；世界地图 / LOD 由 Diorama 承担，源码仅作存档 |
+| `api` | 源码已编进 view | 契约类在 view jar 内；源码独立保留在 `src/api-src/` 便于维护 |
+| `map` | 未继续 | 源码仅作存档，不产出 jar；地图由 Diorama 承担 |
 
 ---
 

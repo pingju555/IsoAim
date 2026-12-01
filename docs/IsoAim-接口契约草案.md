@@ -1,8 +1,6 @@
 # IsoAim 接口契约草案 v0.1（原 BetterMap）
 
 > 命名说明：本文为早期设计草案，文中「BetterMap」均指现 **IsoAim**；`map` 模块已停用，现状以根目录 README 为准。
-> 架构说明：本文描述的是最初「`api` 前置 + `view` / `map` 两个 jar = 3 个 jar」的方案。实际开发中 `map` 因难度过大停止，
-> 随后 `api` 源码级并入 `view`，最终只产出 1 个 jar（非 jar-in-jar）。
 
 > 状态：**草案，未实现**。依据 `.workbuddy/memory/2026-11-27.md` T02 / T03 的用户裁定。
 > 范围：api / view / map 三工程的衔接契约、事件时序、降级行为；末尾附环境准备需求清单（仅列表，未执行）。
