@@ -29,7 +29,7 @@ Sodium / Flywheel / Iris 这些渲染优化，投影路径一改就到处打架�
 于是想法从「装个现成的等距 mod 看看风景」变成「自己写一个真能拿来玩的等距视角」：
 先把自由光标拾取和交互朝向做对，再补准星与箭矢 / 弩箭、TACZ 枪械的弹道预瞄，然后逐个打通
 和渲染优化 mod 的兼容。后来发现光影包在正交相机下深度、雾、AO 全乱，顺手把 Photon 的
-正交适配也做了，放在配套仓库 `IsoAim-PhotonOrtho`。
+正交适配也做了，放在配套仓库 [IsoAim-PhotonOrtho](shaderpack-photon-ortho/README.md)。
 
 一开始还想过顺手做地图模块，写着写着发现工作量太大就停下了，地图交给 Diorama 去做。
 名字也从 BetterMap 改成 IsoAim：做到最后，真正留下的核心就只有「等距视角 + 瞄准」。
@@ -73,7 +73,7 @@ Sodium / Flywheel / Iris 这些渲染优化，投影路径一改就到处打架�
 
 ### 已验证兼容的 mod
 
-见 [docs/兼容Mod列表.md](docs/兼容Mod列表.md)。含 Sodium / Iris / Flywheel / Voxy / TACZ / Dynamic Crosshair / Diorama 等，以及版本冲突与规避项。光影包使用者另看配套仓库 `IsoAim-PhotonOrtho` 的 README。
+见 [docs/兼容Mod列表.md](docs/兼容Mod列表.md)。含 Sodium / Iris / Flywheel / Voxy / TACZ / Dynamic Crosshair / Diorama 等，以及版本冲突与规避项。光影包使用者另看配套仓库 [IsoAim-PhotonOrtho](shaderpack-photon-ortho/README.md) 的 README。
 
 ---
 
@@ -86,6 +86,7 @@ IsoAim/
 ├── build/                    构建产物（1.21.1 NeoForge jar）
 │   └── libs/
 ├── docs/                     兼容清单、测试项、接口契约
+├── shaderpack-photon-ortho/  Photon 光影包正交兼容补丁与文档
 └── src/                      源码与 Gradle 构建脚本
     ├── api-src/              API 契约源码（已编进 view jar，独立保留便于维护）
     ├── view-src/             实际发布模块
@@ -130,7 +131,7 @@ gradlew.bat :view:build --offline
 ## 已知限制
 
 - **仅客户端**：不提供服务端的地图同步或数据共享。
-- **光影包需适配**：Iris 会把正交矩阵正确送入 `gbufferProjection`，但多数光影包的深度线性化 / 雾 / AO 假设透视相机。Photon 的适配方案见配套仓库 `IsoAim-PhotonOrtho`。
+- **光影包需适配**：Iris 会把正交矩阵正确送入 `gbufferProjection`，但多数光影包的深度线性化 / 雾 / AO 假设透视相机。Photon 的适配方案见配套仓库 [IsoAim-PhotonOrtho](shaderpack-photon-ortho/README.md)。
 - **sodium-extra 的 `panini_projection` 不要开**：它会在 `renderLevel` AFTER 阶段改鱼眼投影，与正交矩阵冲突。
 - **不与 IsometricProjection 同装**：两者都改投影路径，会冲突。
 
@@ -141,4 +142,4 @@ gradlew.bat :view:build --offline
 - `docs/兼容Mod列表.md` — 实测兼容 / 冲突 / 版本约束
 - `docs/IsoAim-测试项.md` — 里程碑实机测试清单（开发期文档，保留当时的构建路径与哈希）
 - `docs/IsoAim-接口契约草案.md` — api / view / map 契约草案（含已停用模块，仅供理解历史设计）
-- 配套仓库 `IsoAim-PhotonOrtho` — Photon 光影包正交兼容的修改与版本迭代（v1→v6）
+- 配套仓库 [IsoAim-PhotonOrtho](shaderpack-photon-ortho/README.md) — Photon 光影包正交兼容的修改与版本迭代（v1→v6）
